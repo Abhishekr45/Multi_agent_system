@@ -219,9 +219,27 @@ html, body, [class*="css"] {
 .result-content {
     font-size: 0.92rem;
     line-height: 1.8;
-    color: #cdc8bf;
+    color: #ffffff;
     white-space: pre-wrap;
     font-family: 'DM Sans', sans-serif;
+}
+
+[data-testid="stMarkdownContainer"] {
+    color: #ffffff;
+}
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stMarkdownContainer"] strong,
+[data-testid="stMarkdownContainer"] em,
+[data-testid="stMarkdownContainer"] code,
+[data-testid="stMarkdownContainer"] pre,
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3,
+[data-testid="stMarkdownContainer"] h4,
+[data-testid="stMarkdownContainer"] h5,
+[data-testid="stMarkdownContainer"] h6 {
+    color: #ffffff !important;
 }
 
 /* ── Report & feedback panels ── */

@@ -1,43 +1,55 @@
-# ResearchMind — Multi-Agent AI System
+# ResearchMind
 
-ResearchMind is a Streamlit app that coordinates multiple specialized AI agents (search, reader/scraper, writer, critic) to produce a research report on a given topic.
+ResearchMind is a Streamlit multi-agent research application. Enter a topic and four specialized components work together to search for current information, scrape a relevant source, write a structured report, and critique the result.
 
-## Quickstart
+## Features
 
-1. Create and activate a Python virtual environment (Windows PowerShell):
+- Search agent for recent web information
+- Reader agent for extracting content from a selected URL
+- Writer chain for producing an introduction, findings, conclusion, and sources
+- Critic chain for scoring the report and identifying improvements
+- Expandable raw outputs and Markdown report download
+- Responsive dark interface with readable white generated text
+
+## Tech stack
+
+Python, Streamlit, LangChain, Mistral AI, Tavily Search, Requests, BeautifulSoup, and python-dotenv.
+
+## Setup
+
+Create and activate a virtual environment in Windows PowerShell:
 
 ```powershell
 python -m venv .venv
 & .venv\Scripts\Activate.ps1
 ```
 
-2. Install dependencies:
+Install dependencies:
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-3. Run the app:
+Add the credentials used by the integrations to a `.env` file. At minimum, configure the Mistral and Tavily API keys expected by your environment.
+
+## Run
 
 ```powershell
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-4. Open the URL printed by Streamlit (usually http://localhost:8501).
+Open the local URL printed by Streamlit, usually `http://localhost:8501`.
 
 ## Project structure
 
-- `app.py` — Streamlit UI and pipeline orchestration
-- `agents.py` — agent builders and integrations
-- `tools.py` — helper utilities
-- `pipline.py` — pipeline wiring (if present)
-- `requirements.txt` — Python dependencies
+| File               | Purpose                                        |
+| ------------------ | ---------------------------------------------- |
+| `app.py`           | Streamlit interface and pipeline orchestration |
+| `agents.py`        | Search, reader, writer, and critic components  |
+| `tools.py`         | Web search and URL scraping tools              |
+| `pipline.py`       | Additional pipeline wiring                     |
+| `requirements.txt` | Python dependencies                            |
 
-## Notes
+### Live
 
-- Ensure your OpenAI/LLM API keys or other secrets are available in environment variables before running agents.
-- Customize styles in `app.py` under the CSS block if you want different colors or fonts.
-
-## License
-
-Add a license file as needed.
+https://multiagentsystem-jubmluskk8h9ppf8jyiwri.streamlit.app/
